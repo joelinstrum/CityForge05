@@ -1,0 +1,11 @@
+using UnityEngine;
+namespace CityForge.V5 {
+// Cached source-mask proximity, shared by all district materials in the selected region.
+// Presentation data only: never alters source height or water arrays.
+public sealed class ShorelineDistanceField {
+ readonly float[] signed;readonly int width,height,startX,startZ;readonly float spacing,offsetX,offsetZ;
+ public ShorelineDistanceField(RegionalTerrainData data){var m=data.Metadata;spacing=m.sampleSpacingMetres;offsetX=m.isSourceView?m.sourceOffsetXMetres:0;offsetZ=m.isSourceView?m.sourceOffsetZMetres:0;int pad=Mathf.CeilToInt(256/spacing);startX=Mathf.Max(0,Mathf.FloorToInt(offsetX/spacing)-pad);startZ=Mathf.Max(0,Mathf.FloorToInt(offsetZ/spacing)-pad);int endX=Mathf.Min(m.samples-1,Mathf.CeilToInt((offsetX+m.widthMetres)/spacing)+pad),endZ=Mathf.Min(m.samples-1,Mathf.CeilToInt((offsetZ+m.depthMetres)/spacing)+pad);width=endX-startX+1;height=endZ-startZ+1;var toWet=new float[width*height];var toDry=new float[toWet.Length];for(int z=0;z<height;z++)for(int x=0;x<width;x++){bool wet=data.Wet(startX+x,startZ+z);toWet[z*width+x]=wet?0:1e9f;toDry[z*width+x]=wet?1e9f:0;}Transform(toWet);Transform(toDry);signed=toWet;for(int i=0;i<signed.Length;i++)if(toWet[i]==0)signed[i]=-toDry[i];}
+ void Transform(float[] a){float diagonal=spacing*1.41421356237f;for(int z=0;z<height;z++)for(int x=0;x<width;x++){int i=z*width+x;float v=a[i];if(x>0)v=Mathf.Min(v,a[i-1]+spacing);if(z>0){v=Mathf.Min(v,a[i-width]+spacing);if(x>0)v=Mathf.Min(v,a[i-width-1]+diagonal);if(x<width-1)v=Mathf.Min(v,a[i-width+1]+diagonal);}a[i]=v;}for(int z=height-1;z>=0;z--)for(int x=width-1;x>=0;x--){int i=z*width+x;float v=a[i];if(x<width-1)v=Mathf.Min(v,a[i+1]+spacing);if(z<height-1){v=Mathf.Min(v,a[i+width]+spacing);if(x>0)v=Mathf.Min(v,a[i+width-1]+diagonal);if(x<width-1)v=Mathf.Min(v,a[i+width+1]+diagonal);}a[i]=v;}}
+ public float Sample(float x,float z){float a=Mathf.Clamp((x+offsetX)/spacing-startX,0,width-1),b=Mathf.Clamp((z+offsetZ)/spacing-startZ,0,height-1);int i=Mathf.Min((int)a,width-2),j=Mathf.Min((int)b,height-2);return Mathf.Lerp(Mathf.Lerp(signed[j*width+i],signed[j*width+i+1],a-i),Mathf.Lerp(signed[(j+1)*width+i],signed[(j+1)*width+i+1],a-i),b-j);}
+}
+}

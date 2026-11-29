@@ -1,0 +1,197 @@
+[
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Prefabs/prefab_fern_01_3.prefab",
+    "guid": "346b6f594aeca8d4fadc83ffc6dc45cb",
+    "bytes": 6510
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Models/foliage_fern_01_3.fbx",
+    "guid": "344986d05ad5aed4db9af8a1ec3a156a",
+    "bytes": 41212
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Models/Materials/M_fern_beech_forest_01.mat",
+    "guid": "7391d8f21824fab43bc32eeb07ab955b",
+    "bytes": 9690
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Models/Textures/T_fern_beech_forest_01_MT_AO_SM.tga",
+    "guid": "02d6ddbf419327245b430554923b9085",
+    "bytes": 16777260
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Models/Textures/T_fern_beech_forest_01_BC_M.tga",
+    "guid": "66f3925eef7750a4e8a6309cea7ba162",
+    "bytes": 16777260
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Models/Textures/T_fern_beech_forest_01_T.tga",
+    "guid": "78417a8a61d7e334da977c39b827e969",
+    "bytes": 16777260
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Models/Textures/T_fern_beech_forest_01_N.png",
+    "guid": "f31a956c97ee87542b7f71bafcd6bac1",
+    "bytes": 3802855
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Prefabs/prefab_fern_01_1.prefab",
+    "guid": "cc7179a2ce65745459790f57a231a7d8",
+    "bytes": 6479
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Foliage and Grass/Models/foliage_fern_01_1.fbx",
+    "guid": "b057516a5b05d9b4f8965eb46886c45f",
+    "bytes": 27580
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Prefabs/prefab_beech_plant_01.prefab",
+    "guid": "d1eae364af575a340bcdaad47387008a",
+    "bytes": 6522
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Materials/M_beech_leaves.mat",
+    "guid": "8ac9c1bc2b550544d8f7d8f65c92bcae",
+    "bytes": 9615
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_atlas_BC.tga",
+    "guid": "4cc27bd429a223f40ac611afbccac943",
+    "bytes": 67108908
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_atlas_Maskmap.tga",
+    "guid": "6bb59cb60f1363f49b1c4c14e99351af",
+    "bytes": 20021216
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/beech_plant_01.FBX",
+    "guid": "d8a17242847f4e54b8ed05595b281638",
+    "bytes": 55392
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Prefabs/prefab_beech_tree_02.prefab",
+    "guid": "2c71f3bb1758e824494c5a4a16c89015",
+    "bytes": 12310
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/beech_tree_02_cross.asset",
+    "guid": "3e6627df0e5b25945866412a824623f5",
+    "bytes": 9570
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/beech_tree_02.FBX",
+    "guid": "8fb09a02eea01134184ab701e75f51dd",
+    "bytes": 908240
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Materials/M_beech_trunk_02.mat",
+    "guid": "7cc02cf931299d74aa77855112e18568",
+    "bytes": 20851
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_trunk_02_N.tga",
+    "guid": "70d17b7f7e31ec44bb922af4b4dbc780",
+    "bytes": 12582956
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_trunk_02_MASKA.png",
+    "guid": "0f010bd074b58e742b82ff4d110ef0ca",
+    "bytes": 8165
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_bark_01_MaskMap.tga",
+    "guid": "34453a332c22bbe4f8b8ace2cb142853",
+    "bytes": 16777260
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_bark_01_BC.tga",
+    "guid": "108bb32b3ae516444aa4d347cd11db83",
+    "bytes": 12582956
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_bark_01_N.tga",
+    "guid": "862c78df8baca6c46abe192a1f9d2b99",
+    "bytes": 12582956
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_trunk_02_BC.tga",
+    "guid": "6bc36933f2eb3a541b21e511ec969790",
+    "bytes": 12582956
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_trunk_02_MaskMap.tga",
+    "guid": "1ea360b2f877d924c9f2ccdd6a7f9e48",
+    "bytes": 16777260
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Materials/M_beech_Tree_02_Cross.mat",
+    "guid": "b4e0b58470dde7741a829a0696cef391",
+    "bytes": 9883
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_tree_02_N.png",
+    "guid": "8dc1fe65232e099479490c534838925a",
+    "bytes": 2504149
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_tree_02_BC_A.png",
+    "guid": "acdc4b1379c8aea4683ee7c532184d44",
+    "bytes": 2483085
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Prefabs/prefab_beech_tree_00_C.prefab",
+    "guid": "48673b4880408c5458ada315d1557f28",
+    "bytes": 9244
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Materials/M_beech_Tree_00_C_Cross.mat",
+    "guid": "8a4b6542e99fb4e44996efa2780d38ae",
+    "bytes": 9885
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_tree_00_C_N.png",
+    "guid": "7815c60bd95cc6f4387b5269eb4f2c6b",
+    "bytes": 1692030
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_tree_00_C_BC_A.png",
+    "guid": "70d57b8f218dcd5409f300f36f97e69d",
+    "bytes": 1670714
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/beech_tree_00_C_cross.asset",
+    "guid": "ed6132ab258d6c44f9ad056389e2eda1",
+    "bytes": 9082
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/beech_tree_00_C.FBX",
+    "guid": "b3f400b7fe747aa4eb3f6ad0ce29bd25",
+    "bytes": 118320
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Materials/M_beech_bark_02.mat",
+    "guid": "ec1aa945e3d17a8438cf5237ef8e569a",
+    "bytes": 19958
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_bark_02_BC.tga",
+    "guid": "9590d59b02bd9d6438db6ec2e8872de8",
+    "bytes": 6291500
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_bark_02_N.tga",
+    "guid": "e0fa558b10ffe8b45a2254efd66d3e7f",
+    "bytes": 6291500
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_bark_02_MaskMap.tga",
+    "guid": "f35c1447312f57047a1dabfa554e5022",
+    "bytes": 8388652
+  },
+  {
+    "path": "Assets/NatureManufacture Assets/Forest Environment Dynamic Nature/Beech Trees/Models/Textures/T_beech_atlas_N.tga",
+    "guid": "fe6cc3f9821c7cf468ab343446d0b534",
+    "bytes": 50331692
+  }
+]
