@@ -1,0 +1,119 @@
+using UnityEngine;
+
+namespace CityForge.V5
+{
+    // A hand-shaped, SF Bay-inspired regional display, not a GIS/DEM import.
+    // Geographic coordinates preserve recognizable relationships; relief is artistic.
+    public static class BayRegionGeography
+    {
+        const float West=-122.86f, East=-121.73f, South=37.26f, North=38.26f;
+        static Vector2 P(float longitude,float latitude)=>new Vector2((longitude-West)/(East-West)*2-1,(latitude-South)/(North-South)*2-1);
+        static readonly Vector2[] Bay={
+            P(-122.46f,37.80f),P(-122.435f,37.825f),P(-122.49f,37.86f),P(-122.46f,37.89f),
+            P(-122.40f,37.91f),P(-122.43f,37.95f),P(-122.49f,37.985f),P(-122.49f,38.06f),
+            P(-122.45f,38.115f),P(-122.38f,38.15f),P(-122.30f,38.145f),P(-122.255f,38.105f),
+            P(-122.25f,38.06f),P(-122.30f,38.035f),P(-122.36f,38.0f),P(-122.37f,37.955f),
+            P(-122.40f,37.925f),P(-122.36f,37.90f),P(-122.315f,37.88f),P(-122.30f,37.835f),
+            P(-122.285f,37.80f),P(-122.30f,37.77f),P(-122.25f,37.74f),P(-122.22f,37.69f),
+            P(-122.16f,37.645f),P(-122.13f,37.59f),P(-122.10f,37.55f),P(-122.06f,37.50f),
+            P(-121.99f,37.46f),P(-122.005f,37.435f),P(-122.065f,37.445f),P(-122.115f,37.48f),
+            P(-122.16f,37.515f),P(-122.20f,37.535f),P(-122.245f,37.58f),P(-122.31f,37.615f),
+            P(-122.365f,37.63f),P(-122.385f,37.68f),P(-122.37f,37.715f),P(-122.395f,37.755f),
+            P(-122.39f,37.79f),P(-122.425f,37.808f)
+        };
+        static readonly Vector2[] Coast={P(-122.405f,37.26f),P(-122.405f,37.34f),P(-122.44f,37.44f),P(-122.515f,37.54f),P(-122.50f,37.66f),P(-122.51f,37.78f),P(-122.535f,37.84f),P(-122.61f,37.92f),P(-122.73f,38.02f),P(-122.80f,38.14f),P(-122.85f,38.26f)};
+        static readonly Vector2[] Gate={P(-122.58f,37.81f),P(-122.51f,37.81f),P(-122.46f,37.81f),P(-122.405f,37.82f)};
+        static readonly Vector2[] Strait={P(-122.27f,38.07f),P(-122.22f,38.065f),P(-122.18f,38.045f),P(-122.135f,38.055f),P(-122.09f,38.075f)};
+        static readonly Vector2[] Suisun={P(-122.12f,38.08f),P(-122.09f,38.115f),P(-122.02f,38.13f),P(-121.96f,38.10f),P(-121.91f,38.075f),P(-121.91f,38.045f),P(-121.98f,38.035f),P(-122.05f,38.045f)};
+        static readonly Vector2[][] Delta={
+            new[]{P(-121.96f,38.075f),P(-121.90f,38.10f),P(-121.87f,38.15f),P(-121.80f,38.18f),P(-121.77f,38.23f),P(-121.75f,38.26f)},
+            new[]{P(-121.94f,38.06f),P(-121.89f,38.035f),P(-121.84f,38.005f),P(-121.81f,37.96f),P(-121.74f,37.94f)},
+            new[]{P(-121.90f,38.10f),P(-121.85f,38.08f),P(-121.81f,38.12f),P(-121.74f,38.13f)},
+            new[]{P(-121.87f,38.15f),P(-121.91f,38.19f),P(-121.88f,38.25f)},
+            new[]{P(-121.89f,38.035f),P(-121.81f,38.055f),P(-121.75f,38.02f)},
+            new[]{P(-121.81f,38.12f),P(-121.78f,38.08f),P(-121.73f,38.08f)},
+            new[]{P(-121.81f,37.96f),P(-121.77f,37.99f),P(-121.73f,37.97f)}
+        };
+        static readonly Vector2[] PeninsulaRidge={P(-122.44f,37.74f),P(-122.43f,37.65f),P(-122.36f,37.54f),P(-122.28f,37.42f),P(-122.19f,37.28f)};
+        static readonly Vector2[] EastRidge={P(-122.20f,38.0f),P(-122.22f,37.91f),P(-122.14f,37.80f),P(-122.04f,37.68f),P(-121.94f,37.52f),P(-121.85f,37.29f)};
+        static float Segment(Vector2 p,Vector2 a,Vector2 b)
+        {var d=b-a;float t=Mathf.Clamp01(Vector2.Dot(p-a,d)/d.sqrMagnitude);return Vector2.Distance(p,a+t*d);}
+        static float Path(Vector2 p,Vector2[] points)
+        {float d=100;for(int i=1;i<points.Length;i++)d=Mathf.Min(d,Segment(p,points[i-1],points[i]));return d;}
+        static float Polygon(Vector2 p,Vector2[] polygon)
+        {
+            bool inside=false;float distance=100;
+            for(int i=0,j=polygon.Length-1;i<polygon.Length;j=i++)
+            {
+                Vector2 a=polygon[j],b=polygon[i];distance=Mathf.Min(distance,Segment(p,a,b));
+                if((a.y>p.y)!=(b.y>p.y) && p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)inside=!inside;
+            }
+            return inside?-distance:distance;
+        }
+        static float Ellipse(Vector2 p,Vector2 centre,float rx,float ry)
+        {var q=p-centre;return (Mathf.Sqrt(q.x*q.x/(rx*rx)+q.y*q.y/(ry*ry))-1)*Mathf.Min(rx,ry);}
+        static float OceanEdge(float y)
+        {
+            for(int i=1;i<Coast.Length;i++)if(y<=Coast[i].y)return Mathf.Lerp(Coast[i-1].x,Coast[i].x,Mathf.InverseLerp(Coast[i-1].y,Coast[i].y,y));
+            return Coast[Coast.Length-1].x;
+        }
+        public static float ShoreDistance(float u,float v)
+        {
+            var p=new Vector2(u,v);
+            float d=Mathf.Min(u-OceanEdge(v),Polygon(p,Bay));
+            d=Mathf.Min(d,Path(p,Gate)-.022f);d=Mathf.Min(d,Path(p,Strait)-.016f);
+            d=Mathf.Min(d,Polygon(p,Suisun));
+            for(int i=0;i<Delta.Length;i++)d=Mathf.Min(d,Path(p,Delta[i])-(i<2?.012f:.006f));
+            // Angel, Alcatraz, and Treasure/Yerba Buena are slightly enlarged for readability.
+            d=Mathf.Max(d,-Ellipse(p,P(-122.432f,37.86f),.030f,.024f));
+            d=Mathf.Max(d,-Ellipse(p,P(-122.423f,37.827f),.010f,.009f));
+            d=Mathf.Max(d,-Ellipse(p,P(-122.37f,37.817f),.017f,.020f));
+            return d;
+        }
+        static float Gaussian(Vector2 p,Vector2 centre,float rx,float ry)
+        {var q=p-centre;return Mathf.Exp(-(q.x*q.x/(rx*rx)+q.y*q.y/(ry*ry))*2);}
+        public static float Elevation(float u,float v,float shore)
+        {
+            if(shore<=0)return 0;
+            var p=new Vector2(u,v);
+            float peninsula=.115f*Mathf.Exp(-Mathf.Pow(Path(p,PeninsulaRidge)/.105f,2));
+            float east=.13f*Mathf.Exp(-Mathf.Pow(Path(p,EastRidge)/.115f,2));
+            float marin=.18f*Gaussian(p,P(-122.60f,37.93f),.17f,.17f)+.08f*Gaussian(p,P(-122.66f,38.12f),.16f,.21f);
+            float diablo=.20f*Gaussian(p,P(-121.92f,37.88f),.14f,.13f);
+            float north=.10f*Gaussian(p,P(-122.37f,38.235f),.18f,.11f);
+            float mountain=Mathf.Max(Mathf.Max(peninsula,east),Mathf.Max(marin,diablo))+north;
+            float n=Mathf.PerlinNoise(u*12+71,v*12+37);
+            float fine=Mathf.PerlinNoise(u*42+9,v*42+19);
+            float ridges=1-Mathf.Abs(Mathf.PerlinNoise(u*25+31,v*25+42)*2-1);
+            float coast=Mathf.SmoothStep(0,1,Mathf.Clamp01(shore/.045f));
+            return .008f+coast*(.012f+.010f*n+mountain*(.68f+.22f*ridges+.10f*fine));
+        }
+        public static Color Colour(float u,float v,float shore,float height,Vector3 normal)
+        {
+            float detail=Mathf.PerlinNoise(u*96+41,v*96+53);
+            if(shore<=0)
+            {
+                bool ocean=u<OceanEdge(v)-.01f;
+                var deep=ocean?new Color(.025f,.18f,.29f):new Color(.035f,.265f,.34f);
+                var shallow=new Color(.18f,.45f,.48f);
+                float depth=Mathf.SmoothStep(0,1,Mathf.Clamp01(-shore/.07f));
+                var water=Color.Lerp(shallow,deep,depth);
+                float wave=Mathf.Pow(Mathf.Max(0,Mathf.Sin(u*120+v*70+Mathf.PerlinNoise(u*19+5,v*28+7)*3)),6);
+                float sparkle=(ocean?.055f:.012f)*wave+(detail-.5f)*(ocean?.025f:.012f);
+                water+=new Color(sparkle,sparkle*1.15f,sparkle*1.2f,0);
+                if(ocean){float foam=1-Mathf.SmoothStep(0,1,Mathf.Clamp01(-shore/.009f));water=Color.Lerp(water,new Color(.79f,.88f,.79f),foam*.65f);}
+                water.a=1;return water;
+            }
+            float pattern=Mathf.PerlinNoise(u*35+12,v*35+81);
+            var grass=Color.Lerp(new Color(.32f,.45f,.22f),new Color(.62f,.59f,.30f),pattern*.72f+detail*.20f);
+            float slope=1-normal.y;
+            var rock=new Color(.68f,.53f,.32f);
+            var land=Color.Lerp(grass,rock,Mathf.Clamp01((height-.065f)*2.7f+slope*.48f));
+            float shade=.48f+.65f*Mathf.Max(0,Vector3.Dot(normal,new Vector3(-.55f,.83f,-.28f).normalized));
+            land*=shade;
+            float coast=1-Mathf.SmoothStep(0,1,Mathf.Clamp01(shore/.016f));
+            land=Color.Lerp(land,new Color(.75f,.73f,.51f),coast*.68f);land.a=1;
+            return land;
+        }
+    }
+}

@@ -1,0 +1,102 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CityForge.V5
+{
+    // Detailed, static, projected cartography: independent of the HDRP district.
+    [RequireComponent(typeof(CanvasRenderer))]
+    public sealed class RegionReliefGraphic : MaskableGraphic
+    {
+        const int Resolution=224;
+        const float Bottom=-.16f;
+        float[,] heights,shores,drainage;
+        Vector2 Project(float u,float v,float h)
+        {
+            return new Vector2((u*.8f+v*.6f)*rectTransform.rect.width*.35f,
+                (-u*.6f+v*.8f)*rectTransform.rect.height*.31f+h*rectTransform.rect.height*.42f-24);
+        }
+        void Prepare()
+        {
+            if(heights!=null)return;
+            heights=new float[Resolution+1,Resolution+1];shores=new float[Resolution+1,Resolution+1];
+            for(int z=0;z<=Resolution;z++)for(int x=0;x<=Resolution;x++)
+            {
+                float u=-1+2f*x/Resolution,v=-1+2f*z/Resolution;
+                shores[z,x]=BayRegionGeography.ShoreDistance(u,v);
+                heights[z,x]=BayRegionGeography.Elevation(u,v,shores[z,x]);
+            }
+            // Small drainage cuts break up smooth ridge tubes into readable valleys.
+            int width=Resolution+1;
+            var order=new int[width*width];
+            drainage=new float[width,width];
+            for(int i=0;i<order.Length;i++){order[i]=i;drainage[i/width,i%width]=shores[i/width,i%width]>0?1:0;}
+            System.Array.Sort(order,(a,b)=>heights[b/width,b%width].CompareTo(heights[a/width,a%width]));
+            foreach(int index in order)
+            {
+                int x=index%width,z=index/width;if(shores[z,x]<=0)continue;
+                int tx=x,tz=z;float steepest=0;
+                for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)
+                {
+                    int xx=x+dx,zz=z+dz;
+                    if((dx==0 && dz==0)||xx<0||zz<0||xx>=width||zz>=width)continue;
+                    float drop=(heights[z,x]-heights[zz,xx])/(dx!=0 && dz!=0?1.414f:1);
+                    if(drop>steepest){steepest=drop;tx=xx;tz=zz;}
+                }
+                if(tx!=x || tz!=z)drainage[tz,tx]+=drainage[z,x];
+            }
+            for(int z=0;z<width;z++)for(int x=0;x<width;x++)
+            {
+                float upland=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.035f,.10f,heights[z,x]));
+                float inland=Mathf.SmoothStep(0,1,Mathf.Clamp01(shores[z,x]/.035f));
+                heights[z,x]=Mathf.Max(0,heights[z,x]-Mathf.Min(.028f,Mathf.Log(1+drainage[z,x])*.004f)*upland*inland);
+            }
+        }
+        protected override void OnPopulateMesh(VertexHelper mesh)
+        {
+            mesh.Clear();Prepare();
+            // Both near cut faces, including seabed/ocean cross-sections.
+            for(int i=0;i<Resolution;i++)
+            {
+                float a=-1+2f*i/Resolution,b=-1+2f*(i+1)/Resolution;
+                Face(mesh,a,-1,b,-1,heights[0,i],heights[0,i+1],new Color(.56f,.50f,.40f));
+                Face(mesh,1,a,1,b,heights[i,Resolution],heights[i+1,Resolution],new Color(.49f,.44f,.36f));
+            }
+            int offset=mesh.currentVertCount;
+            const float step=2f/Resolution;
+            for(int z=0;z<=Resolution;z++)for(int x=0;x<=Resolution;x++)
+            {
+                float u=-1+2f*x/Resolution,v=-1+2f*z/Resolution;
+                float dx=(heights[z,Mathf.Min(Resolution,x+1)]-heights[z,Mathf.Max(0,x-1)])/(2*step);
+                float dz=(heights[Mathf.Min(Resolution,z+1),x]-heights[Mathf.Max(0,z-1),x])/(2*step);
+                var normal=new Vector3(-dx*1.45f,1,-dz*1.45f).normalized;
+                var colour=BayRegionGeography.Colour(u,v,shores[z,x],heights[z,x],normal);
+                if(shores[z,x]>.025f && heights[z,x]>.035f)
+                {
+                    float valley=Mathf.Clamp01(Mathf.Log(1+drainage[z,x])*.1f-.12f);
+                    colour=Color.Lerp(colour,new Color(colour.r*.78f,colour.g*.97f,colour.b*.78f,1),valley*.6f);
+                }
+                mesh.AddVert(Project(u,v,heights[z,x]),colour,Vector2.zero);
+            }
+            // Back-to-front order preserves raised ridges in the projected mesh.
+            for(int depth=Resolution-1;depth>=-Resolution+1;depth--)
+                for(int x=0;x<Resolution;x++)
+                {
+                    int z=x+depth;if(z<0 || z>=Resolution)continue;
+                    int a=offset+z*(Resolution+1)+x,b=a+1,d=a+Resolution+1,c=d+1;
+                    mesh.AddTriangle(a,b,c);mesh.AddTriangle(a,c,d);
+                }
+        }
+        void Face(VertexHelper mesh,float u,float v,float x,float z,float ah,float bh,Color soil)
+        {
+            Quad(mesh,Project(u,v,Bottom),Project(x,z,Bottom),Project(x,z,bh),Project(u,v,ah),soil);
+            Quad(mesh,Project(u,v,-.115f),Project(x,z,-.115f),Project(x,z,-.105f),Project(u,v,-.105f),soil*.82f);
+        }
+        static void Quad(VertexHelper mesh,Vector2 a,Vector2 b,Vector2 c,Vector2 d,Color tint)
+        {
+            int n=mesh.currentVertCount;
+            mesh.AddVert(a,tint,Vector2.zero);mesh.AddVert(b,tint,Vector2.zero);
+            mesh.AddVert(c,tint,Vector2.zero);mesh.AddVert(d,tint,Vector2.zero);
+            mesh.AddTriangle(n,n+1,n+2);mesh.AddTriangle(n,n+2,n+3);
+        }
+    }
+}
