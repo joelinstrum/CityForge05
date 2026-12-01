@@ -9,3 +9,5 @@ Keep licensed source models, textures, imported NatureManufacture shaders and ge
 Read Documentation/V5-Foundation.md for setup and current limitations before extending the prototype.
 
 Detailed district visuals must preserve the approved ForestRiverVictorian appearance; do not trade the original close-view lens, atmosphere, ground detail, or source composition for camera-framing convenience. Read Documentation/District-Visual-Contract.md before changing district generation or camera presentation.
+
+For forest cluster work, read Documentation/Forest-Cluster.md. “Forest cluster” is the approved hybrid composition of volumetric canopy and dedicated, darker Forest Plane edge trees. Preserve the original London Plane assets; the canonical document records the current lab-only implementation, baselines and deferred work.

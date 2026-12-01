@@ -180,6 +180,7 @@ namespace CityForge.V5
             close.gameObject.AddComponent<Button>().onClick.AddListener(CloseModal);
             EventSystem.current.SetSelectedGameObject(close.gameObject);
         }
+        public void OpenMapPreviewRegion(){if(region!=null){region.SetActive(false);Destroy(region);region=null;}OpenRegion();}
         void OpenRegion()
         {
             CloseModal();
@@ -253,7 +254,7 @@ namespace CityForge.V5
         public void UpdateRegionSelectionUI(RegionalReliefView view)
         {
             if(region==null)return;
-            region.transform.Find("Region name").GetComponent<Text>().text=view.SelectionLocked?"Test Region":"Choose Region";
+            region.transform.Find("Region name").GetComponent<Text>().text=view.SelectionLocked?(RegionalTerrainData.PreviewSourceId==null?"Test Region":RegionalTerrainData.SelectionSource.Metadata.displayName):"Choose Region";
             region.transform.Find("Region subtitle").GetComponent<Text>().text=view.SelectionLocked?"REGIONAL OVERVIEW":"REGION SELECTION";
             region.transform.Find("Overview note").GetComponent<Text>().text=view.SelectionLocked?"Region locked · 14 × 14 km · 7 × 7 districts · 2 km squares":"Move the 14 × 14 km square to choose your region";
             region.transform.Find("Overview hint").GetComponent<Text>().text=view.SelectionLocked?"Zoom in to pan · Double-click a district · F toggles fade":"Move the square · Enter selects this region";

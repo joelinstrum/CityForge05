@@ -52,3 +52,7 @@
 **/*.pyc
 **/*.unitypackage
 **/*.app/
+
+# Project-authored soil-control bake shader only.
+!/Assets/CityForge/Art/TerrainCover/SoilControlBake.shader
+!/Assets/CityForge/Art/TerrainCover/SoilControlBake.shader.meta

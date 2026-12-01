@@ -1,0 +1,15 @@
+# Forest canopy lab — Phase 1–4 experiment
+
+Current approved terminology and composition: [Forest Cluster](Forest-Cluster.md). This reference supersedes earlier experimental descriptions where they differ.
+
+Private lab scene: Assets/CityForge/Scenes/ForestCanopyLab.unity. This is a separate experiment, not a production vegetation replacement. Use CityForge V5 > Forest Canopy Lab > Prepare and open isolated lab while stopped. The project normally starts Startup when entering Play; use CityForge V5 > Forest Canopy Lab > Play isolated lab. This restores the previous Play entry automatically after entering the lab.
+
+Sources are preserved in Art/ForestCanopyLab/Source. The two new JPEG previews guide irregular foliage clumps only; their gray backgrounds are not transparent. Source images 8/9/10 supply surface detail; images 3/6 supply cropped transparent clusters. Whole-crown reference images are not applied to spheres. Derived maps use periodic blending to remove edge discontinuities, restrained illumination correction, complementary greens, approximate band-pass normals and matte roughness. These normals are artistic approximations, not measured geometry. Native HDRP Lit, nonmetallic, optional object-space triplanar; cluster cards alpha clip at .4 with preserved mip coverage. Originals remain unchanged.
+
+F01 uses seven overlapping irregular lobes and a short trunk: 300 triangles including 24 optional card triangles at budget detail; 2,512 including cards at quality detail. The higher tier avoids forcing the close silhouette into the lower target. London Plane C LOD0 is 8,662 triangles. Triangle differences alone establish no GPU performance advantage.
+
+The lab creates the existing Manhattan district renderer at runtime, retaining the actual camera, native terrain/sand/water/debris and approved lighting. Deterministic 100m-square grove with shared mesh/material instancing; no per-tree Update. Single F01, F01 grove, single Plane and matched-count Plane grove are selectable. Plane copies are uniformly scaled to comparable crown width and share the original materials; original assets are not edited. Runtime material adjustments operate on lab-owned copies. Inspector controls include density/count/seed, proportions, lobes/overlap/irregularity, texture scale, brightness/saturation, approximate AO and normals, cards/shadows, automatic or forced mesh tier. Wind is deferred until static approval. Runtime screen size chooses quality vs budget; distant impostors and full LOD transition refinement remain deferred.
+
+Stop for artistic review after the F01 grove. F02/F03, large stress testing, production hooks and distant impostors require approval of this appearance. No measured GPU improvement is claimed at this stage.
+
+Review limitation: optional static cards showed blade-like intersections in early captures and are disabled by default. The volume-only crown remains visibly lobe-based and needs artistic approval before further investment. Two added JPEG cluster previews are preserved as geometry references, not treated as transparent textures.

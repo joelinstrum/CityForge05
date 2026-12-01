@@ -14,6 +14,10 @@ namespace CityForge.V5 {
 public sealed class RegionalTerrainData {
  public const string BayId="sf-peninsula-14km-1km-v1";
  static RegionalTerrainData bay,selectionSource,activeSelection;
+ public static string PreviewSourceId{get;private set;}
+ // Editor preview context has its own selection save; the accepted SF save is untouched.
+ public static void BeginMapPreview(string id){if(string.IsNullOrEmpty(id)||System.IO.Path.GetFileName(id)!=id)throw new ArgumentException("Invalid map source ID");var source=Load(Path.Combine(Application.streamingAssetsPath,"Regions",id));selectionSource=source;PreviewSourceId=id;activeSelection=null;}
+ public static void EndMapPreview(){selectionSource=null;PreviewSourceId=null;activeSelection=null;}
  public static RegionalTerrainData SelectionSource=>selectionSource??(selectionSource=Load(Path.Combine(Application.streamingAssetsPath,"Regions","sf-bay-40km-v1")));
  public static void SetActiveSelection(RegionalTerrainData selected){activeSelection=selected;}
  public static RegionalTerrainData Bay => activeSelection ?? bay ?? (bay=Load(Path.Combine(Application.streamingAssetsPath,"Regions",BayId)));
@@ -49,7 +53,7 @@ public sealed class RegionalTerrainData {
  {
   if(x<0||z<0||size<=0||x+size>Metadata.widthMetres||z+size>Metadata.depthMetres)throw new ArgumentOutOfRangeException("Region outside source");
   int tile=SelectedDistrictSizeMetres;int grid=Mathf.RoundToInt(size/tile);if(Mathf.Abs(grid*tile-size)>.01f)throw new ArgumentException("Region must contain whole selected districts");
-  var m=JsonUtility.FromJson<RegionMetadata>(JsonUtility.ToJson(Metadata));m.isSourceView=true;m.sourceRegionId=Metadata.isSourceView?Metadata.sourceRegionId:Metadata.regionId;m.sourceWidthMetres=Metadata.isSourceView?Metadata.sourceWidthMetres:Metadata.widthMetres;m.sourceDepthMetres=Metadata.isSourceView?Metadata.sourceDepthMetres:Metadata.depthMetres;m.sourceOffsetXMetres=sourceOffsetX+x;m.sourceOffsetZMetres=sourceOffsetZ+z;m.regionId="selected-test-region";m.displayName="Test Region";m.schemaVersion=2;m.originEasting+=x;m.originNorthing+=z;m.widthMetres=m.depthMetres=size;m.districtGrid=grid;m.districts=new RegionWindow[grid*grid];
+  var m=JsonUtility.FromJson<RegionMetadata>(JsonUtility.ToJson(Metadata));m.isSourceView=true;m.sourceRegionId=Metadata.isSourceView?Metadata.sourceRegionId:Metadata.regionId;m.sourceWidthMetres=Metadata.isSourceView?Metadata.sourceWidthMetres:Metadata.widthMetres;m.sourceDepthMetres=Metadata.isSourceView?Metadata.sourceDepthMetres:Metadata.depthMetres;m.sourceOffsetXMetres=sourceOffsetX+x;m.sourceOffsetZMetres=sourceOffsetZ+z;m.regionId="selected-test-region";m.displayName=PreviewSourceId==null?"Test Region":Metadata.displayName;m.schemaVersion=2;m.originEasting+=x;m.originNorthing+=z;m.widthMetres=m.depthMetres=size;m.districtGrid=grid;m.districts=new RegionWindow[grid*grid];
   for(int row=0;row<grid;row++)for(int col=0;col<grid;col++)m.districts[row*grid+col]=new RegionWindow{column=col,row=row,originXMetres=col*tile,originZMetres=row*tile,widthMetres=tile,depthMetres=tile,samples=513,resampled=true};
   return new RegionalTerrainData(m,heights,water,sourceOffsetX+x,sourceOffsetZ+z);
  }

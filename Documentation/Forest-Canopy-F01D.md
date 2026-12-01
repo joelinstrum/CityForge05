@@ -1,0 +1,15 @@
+# F01-D — secondary volumetric foliage experiment
+
+F01-C at 2.6m physical texture coverage is the approved 664-triangle baseline and lower-detail candidate. C mesh, profile, renderer, setup code and formation normal textures are preserved and checksummed in a restore checkpoint for the existing V5 project. D is a separate lab experiment; production vegetation is unchanged.
+
+D keeps all 459 primary crown/trunk vertices unchanged, with the same primary submesh topology. It adds 24 irregular ellipsoidal secondary formations, each using 20 triangles with smooth analytical normals. Surface sampling is area-weighted over the actual exposed primary mesh. Eight irregular anchors create localized groups; neighboring formations may overlap. Each formation varies in size, aspect ratio, orientation, ripple phase and embed depth, with its centre embedded into the primary crown. This adds real silhouette, occlusion and shadow depth rather than another color overlay.
+
+The existing forty foliage cards are reused and repositioned around the secondary formations, including outward and upward orientations. The same two PNGs, alpha clipping, mip coverage and C two-sided normal treatment are retained. D uses the same 2.6m foliage scale, five whole-tree palettes and normal maps as C, with an additional restrained 4.5% secondary-formation tint range and texture offsets. Shared instanced meshes/materials; no per-tree Update.
+
+Measured geometry: primary crown 560 triangles, trunk 24, secondary foliage 480, foliage cards 80; total 1,144 triangles and 907 vertices. Twenty-four secondary formations fit the requested 20–40 range. The original primary geometry was retained even though the illustrative proposed primary budget was lower. No new internal branches are introduced.
+
+Lab modes compare single C/D trees and matching seeded 256-tree groves without resetting the camera. D toggles show/hide secondary geometry and cards. A wireframe inspection mode draws native line meshes generated directly from the actual triangle index buffers: primary blue, secondary gold, cards pink. Card rectangles are intentionally shown uncut so their true geometry is visible; this is not an alpha-clipped silhouette rendering. Wireframe is an alternate inspection mode and adds no triangles to the shaded tree.
+
+D has more geometry, material batches and shadow work than C; no GPU timing or performance advantage is claimed. C is retained as a possible later LOD, with automatic transitions deferred until the geometry is approved. F02/F03 remain outside this experiment.
+
+Validation: 1,144 triangles, 24 secondary lobes, zero changed solid-primary vertices, zero degenerate/inward triangles. Matched C/D grove captures at zooms 5/6 and isolated inspection pairs have identical recorded camera/light conditions. Seventeen captures include wireframe/card inspection and eight D rotation headings. Eleven C checkpoint files and ten protected original assets retain their checksums. See chat outputs for comparison and geometry review. Broad smooth primary surfaces remain visible; no GPU timing improvement is claimed.

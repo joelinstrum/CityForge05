@@ -67,3 +67,7 @@ Use a versioned V5 schema with atomic save replacement and recovery backups. On 
 - P1 fixtures cover imported geography, an L-shaped district union, shoreline edits, a bridge crossing, forest clearing, and incompatible zoning.
 
 V4 used 512/1024/2048 m district options and commonly an 8 × 8 region grid. Those are reference dimensions. V5 defaults remain pending the scale benchmark.
+
+## November 29 map-template decision
+
+The accepted San Francisco Bay selection is preserved as the first versioned pre-created map archive: 14×14 km, 7×7 districts of 2 km, plus the authoritative surrounding geography. See Map-Templates.md. The user deferred the New Region chooser; no chooser or runtime template loader is implemented by this save. Future New Region creation should offer available pre-created maps and create an independent player-region save. Lower Manhattan is a candidate next map and has not been prepared yet. This updates the initial river-only template assumption without removing the protected river visual fixture.

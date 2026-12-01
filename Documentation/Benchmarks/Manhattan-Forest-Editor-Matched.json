@@ -1,0 +1,209 @@
+{
+    "unity": "6000.1.12f1",
+    "device": "Apple M1 Max",
+    "gpu": "Apple M1 Max",
+    "os": "Mac OS X 15.7.3",
+    "screenWidth": 3318,
+    "screenHeight": 1792,
+    "vsync": 0,
+    "lightweight": true,
+    "source": "nyc-lower-manhattan-40km-v1",
+    "district": "3,3 (zero-based)",
+    "environment": "Unity Editor",
+    "placements": [
+        {
+            "seed": 6117,
+            "core": 256,
+            "detailed": 108,
+            "centre": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -260.0
+            },
+            "rotation": 0.0,
+            "minGroundClearance": 6.131999969482422
+        },
+        {
+            "seed": 6218,
+            "core": 256,
+            "detailed": 108,
+            "centre": {
+                "x": -260.0,
+                "y": 0.0,
+                "z": -260.0
+            },
+            "rotation": 71.0,
+            "minGroundClearance": 2.9049034118652345
+        },
+        {
+            "seed": 6319,
+            "core": 256,
+            "detailed": 108,
+            "centre": {
+                "x": 325.0,
+                "y": 0.0,
+                "z": -260.0
+            },
+            "rotation": 142.0,
+            "minGroundClearance": 1.0914651155471802
+        },
+        {
+            "seed": 6420,
+            "core": 256,
+            "detailed": 108,
+            "centre": {
+                "x": -455.0,
+                "y": 0.0,
+                "z": 130.0
+            },
+            "rotation": 213.0,
+            "minGroundClearance": 1.7837525606155396
+        },
+        {
+            "seed": 6521,
+            "core": 256,
+            "detailed": 108,
+            "centre": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 130.0
+            },
+            "rotation": 284.0,
+            "minGroundClearance": 7.330921173095703
+        },
+        {
+            "seed": 6622,
+            "core": 256,
+            "detailed": 108,
+            "centre": {
+                "x": 325.0,
+                "y": 0.0,
+                "z": 130.0
+            },
+            "rotation": 355.0,
+            "minGroundClearance": 7.02667236328125
+        }
+    ],
+    "results": [
+        {
+            "name": "0 clusters / district overview",
+            "clusters": 0,
+            "trees": 0,
+            "frames": 161,
+            "renderWidth": 3318,
+            "renderHeight": 1792,
+            "movingFrames": 0,
+            "cpuSamples": 0,
+            "gpuSamples": 0,
+            "frameMeanMs": 37.639204606483257,
+            "frameMedianMs": 37.371210753917697,
+            "frameP95Ms": 45.46237364411354,
+            "cpuMeanMs": 0.0,
+            "cpuP95Ms": 0.0,
+            "gpuMeanMs": 0.0,
+            "gpuP95Ms": 0.0,
+            "drawCallsMean": 0.0,
+            "trianglesMean": 0.0
+        },
+        {
+            "name": "1 clusters / district overview",
+            "clusters": 1,
+            "trees": 364,
+            "frames": 158,
+            "renderWidth": 3318,
+            "renderHeight": 1792,
+            "movingFrames": 0,
+            "cpuSamples": 0,
+            "gpuSamples": 0,
+            "frameMeanMs": 38.19071437243985,
+            "frameMedianMs": 37.73362934589386,
+            "frameP95Ms": 46.323370188474658,
+            "cpuMeanMs": 0.0,
+            "cpuP95Ms": 0.0,
+            "gpuMeanMs": 0.0,
+            "gpuP95Ms": 0.0,
+            "drawCallsMean": 0.0,
+            "trianglesMean": 0.0
+        },
+        {
+            "name": "3 clusters / district overview",
+            "clusters": 3,
+            "trees": 1092,
+            "frames": 153,
+            "renderWidth": 3318,
+            "renderHeight": 1792,
+            "movingFrames": 0,
+            "cpuSamples": 0,
+            "gpuSamples": 0,
+            "frameMeanMs": 39.41822882279072,
+            "frameMedianMs": 38.80579024553299,
+            "frameP95Ms": 47.94537276029587,
+            "cpuMeanMs": 0.0,
+            "cpuP95Ms": 0.0,
+            "gpuMeanMs": 0.0,
+            "gpuP95Ms": 0.0,
+            "drawCallsMean": 0.0,
+            "trianglesMean": 0.0
+        },
+        {
+            "name": "6 clusters / district overview",
+            "clusters": 6,
+            "trees": 2184,
+            "frames": 148,
+            "renderWidth": 3318,
+            "renderHeight": 1792,
+            "movingFrames": 0,
+            "cpuSamples": 0,
+            "gpuSamples": 0,
+            "frameMeanMs": 40.9185785699535,
+            "frameMedianMs": 40.881045162677768,
+            "frameP95Ms": 50.51545426249504,
+            "cpuMeanMs": 0.0,
+            "cpuP95Ms": 0.0,
+            "gpuMeanMs": 0.0,
+            "gpuP95Ms": 0.0,
+            "drawCallsMean": 0.0,
+            "trianglesMean": 0.0
+        },
+        {
+            "name": "All clusters / zoom 6 idle",
+            "clusters": 6,
+            "trees": 2184,
+            "frames": 154,
+            "renderWidth": 3318,
+            "renderHeight": 1792,
+            "movingFrames": 0,
+            "cpuSamples": 0,
+            "gpuSamples": 0,
+            "frameMeanMs": 39.23634709427496,
+            "frameMedianMs": 38.410212844610217,
+            "frameP95Ms": 65.66266715526581,
+            "cpuMeanMs": 0.0,
+            "cpuP95Ms": 0.0,
+            "gpuMeanMs": 0.0,
+            "gpuP95Ms": 0.0,
+            "drawCallsMean": 0.0,
+            "trianglesMean": 0.0
+        },
+        {
+            "name": "All clusters / zoom 6 pan",
+            "clusters": 6,
+            "trees": 2184,
+            "frames": 324,
+            "renderWidth": 1106,
+            "renderHeight": 597,
+            "movingFrames": 324,
+            "cpuSamples": 0,
+            "gpuSamples": 0,
+            "frameMeanMs": 18.57872351279689,
+            "frameMedianMs": 19.83637362718582,
+            "frameP95Ms": 27.868416160345079,
+            "cpuMeanMs": 0.0,
+            "cpuP95Ms": 0.0,
+            "gpuMeanMs": 0.0,
+            "gpuP95Ms": 0.0,
+            "drawCallsMean": 0.0,
+            "trianglesMean": 0.0
+        }
+    ]
+}
