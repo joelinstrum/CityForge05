@@ -27,7 +27,7 @@ public sealed class RegionalReliefView : RawImage, IPointerClickHandler, IBeginD
  GameObject world,districtGrid; Transform model; Camera view; RenderTexture target,fullTarget,motionTarget; Mesh landMesh;
  Material land,water,gridMaterial,selectionMaterial; VolumeProfile profile; RegionalTerrainData data;
  LineRenderer selectionOutline; RegionSelectionDefinition selection; bool selectionLocked,dragging; int dragEndedFrame=-1;
- Vector2 dragOffset; Vector3 panOffset; readonly Vector3 contextFocus=new Vector3(-3.75f,0,-3.75f);
+ Vector2 dragOffset; Vector3 panOffset; Vector3 contextFocus=>RegionalTerrainData.PreviewSourceId==null?new Vector3(-3.75f,0,-3.75f):SurfacePoint(SelectionBounds.center.x,SelectionBounds.center.y);
  Vector3 cameraVelocity;bool snapCamera=true;float navigationUntil;
  Rect lastCanvasPixels;float lastLayoutScale=-1;
  float homeDistance=30,homeHalfHeight=8,pitch=35.26439f,yaw=45,zoomFactor=1; const int Layer=30;
@@ -40,7 +40,7 @@ public sealed class RegionalReliefView : RawImage, IPointerClickHandler, IBeginD
   if(selectionLocked)RegionalTerrainData.SetActiveSelection(data.Crop(selection.originXMetres,selection.originZMetres,selection.sizeMetres));
   world=new GameObject("Regional HDRP selection — isolated lighting");world.layer=Layer;world.transform.position=new Vector3(0,-1000,0);
   var m=new GameObject("Visual relief only");m.transform.SetParent(world.transform,false);model=m.transform;model.localScale=new Vector3(.001f,.001f*verticalExaggeration,.001f);
-  land=new Material(Resources.Load<Material>("RegionalRelief/CartographicLand"));water=new Material(Resources.Load<Material>("RegionalRelief/CartographicWater"));
+  string materialRoot=RegionalTerrainData.PreviewSourceId==null?"RegionalRelief/":"MapPreviews/"+RegionalTerrainData.PreviewSourceId+"/";land=new Material(Resources.Load<Material>(materialRoot+"CartographicLand"));water=new Material(Resources.Load<Material>(materialRoot+"CartographicWater"));
   gridMaterial=new Material(Resources.Load<Material>("RegionalRelief/DistrictGrid"));selectionMaterial=new Material(gridMaterial);selectionMaterial.SetColor("_UnlitColor",new Color(.98f,.73f,.26f,.95f));selectionMaterial.SetFloat("_ZTestTransparent",8);selectionMaterial.SetFloat("_ZTestDepthEqualForOpaque",8);selectionMaterial.SetFloat("_ZWrite",0);selectionMaterial.renderQueue=3100;
   SetResolution(2049);SetResolution(1025);BuildWater();
   view=new GameObject("Native-resolution regional camera").AddComponent<Camera>();view.gameObject.layer=Layer;view.transform.SetParent(world.transform,false);view.cullingMask=1<<Layer;view.allowHDR=true;view.allowMSAA=false;view.allowDynamicResolution=false;view.nearClipPlane=.1f;view.farClipPlane=200;view.fieldOfView=38;view.orthographic=true;view.depth=-10;
@@ -59,7 +59,7 @@ public sealed class RegionalReliefView : RawImage, IPointerClickHandler, IBeginD
  for(int z=0;z<n-1;z++)for(int x=0;x<n-1;x++){int i=z*n+x; // Keep bathymetry geometry; coast clipping uses the canonical mask.
  indices.Add(i);indices.Add(i+n);indices.Add(i+1);indices.Add(i+1);indices.Add(i+n);indices.Add(i+n+1);}
  landMesh=new Mesh{name="Canonical Bay "+n,indexFormat=IndexFormat.UInt32};landMesh.vertices=vertices;landMesh.uv=uv;landMesh.normals=normals;landMesh.SetTriangles(indices,0);landMesh.RecalculateBounds();reliefCache.Add(n,landMesh);if(reliefFilter==null){Object("Source elevation mesh",landMesh,land);reliefFilter=model.Find("Source elevation mesh").GetComponent<MeshFilter>();}else reliefFilter.sharedMesh=landMesh;sw.Stop();LastMeshMilliseconds=sw.Elapsed.TotalMilliseconds;}
- void BuildWater(){var mesh=new Mesh{name="Datum water plane"};mesh.vertices=new[]{new Vector3(-HalfWidth,0,-HalfDepth),new Vector3(-HalfWidth,0,HalfDepth),new Vector3(HalfWidth,0,-HalfDepth),new Vector3(HalfWidth,0,HalfDepth)};mesh.uv=new[]{Vector2.zero,Vector2.up,Vector2.right,Vector2.one};mesh.triangles=new[]{0,1,2,2,1,3};mesh.RecalculateNormals();Object("MHW 0m — bathymetric coastal colour",mesh,water);}
+ void BuildWater(){var mesh=new Mesh{name="Datum water plane"};mesh.vertices=new[]{new Vector3(-HalfWidth,data.Metadata.seaLevelMetres,-HalfDepth),new Vector3(-HalfWidth,data.Metadata.seaLevelMetres,HalfDepth),new Vector3(HalfWidth,data.Metadata.seaLevelMetres,-HalfDepth),new Vector3(HalfWidth,data.Metadata.seaLevelMetres,HalfDepth)};mesh.uv=new[]{Vector2.zero,Vector2.up,Vector2.right,Vector2.one};mesh.triangles=new[]{0,1,2,2,1,3};mesh.RecalculateNormals();Object("MHW 0m — bathymetric coastal colour",mesh,water);}
 
  Vector3 SurfacePoint(float x,float z,float lift=.012f)=>new Vector3((x-HalfWidth)*.001f,data.SurfaceElevation(x,z)*.001f*verticalExaggeration+lift,(z-HalfDepth)*.001f);
  void BuildSelectionOutline(){
